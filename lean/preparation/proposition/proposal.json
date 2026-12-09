@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(G\\) be a finite bipartite graph with a designated ground side \\(L\\) and presentation side \\(R\\).",
+      "id": "finite-pointed-graph",
+      "lean_fragment": "∀ (L : Type u) (R : Type v) [Finite L] [Finite R]\n      (A : L → R → Prop) (M : Matroid L),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entire side \\(L\\) is the ground set of \\(T(G)\\), including isolated vertices as loops.",
+      "id": "whole-left-ground",
+      "lean_fragment": "M.E = univ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set \\(I\\subseteq L\\) is independent in \\(T(G)\\) exactly when it admits an injection into \\(R\\) along the edges of \\(G\\).",
+      "id": "matching-independence",
+      "lean_fragment": "(∀ I : Set L, M.Indep I ↔\n      ∃ f : I → R, Function.Injective f ∧ ∀ x : I, A x (f x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A minor is obtained by deletion and contraction.",
+      "id": "native-minor",
+      "lean_fragment": "∃ N : Matroid L, N ≤m M ∧ N.E = X ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a minor isomorphic to the rank-two uniform matroid \\(U_{2,4}\\) on four elements",
+      "id": "uniform-relabeling",
+      "lean_fragment": "∃ e : N.E ≃ (univ : Set (Fin 4)),\n      ∀ I : Set (Fin 4), (N.mapSetEquiv e).Indep I ↔ I.ncard ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that \\(T(G)\\) has a minor isomorphic to the rank-two uniform matroid \\(U_{2,4}\\) on four elements if and only if there are disjoint sets \\(X,C\\subseteq L\\), with \\(|X|=4\\), satisfying the following conditions.",
+      "id": "necessary-and-sufficient",
+      "lean_fragment": "((∃ X : Set L, X.ncard = 4 ∧ LaoTransversalUniformMinor.HasUniform24MinorOn M X) ↔\n      ∃ X : Set L, X.ncard = 4 ∧ LaoTransversalUniformMinor.NeighborhoodCertificate A X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(B=N_G(C\\cup X)\\), one has \\(|B|=|C|+2\\).",
+      "id": "full-neighborhood",
+      "lean_fragment": "∃ C : Set L, Disjoint C X ∧\n    let B : Set R := {r | ∃ x ∈ C ∪ X, A x r}\n    B.ncard = C.ncard + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every two-element subset \\(P\\subseteq X\\), there is a bijection \\(f_P:C\\cup P\\to B\\) such that each \\(x\\in C\\cup P\\) is adjacent to \\(f_P(x)\\) in \\(G\\).",
+      "id": "pair-matchings",
+      "lean_fragment": "∀ P : Set L, P ⊆ X → P.ncard = 2 →\n        ∃ f : (C ∪ P : Set L) → B, Function.Bijective f ∧\n          ∀ x : (C ∪ P : Set L), A x (f x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-008fc2c65904d2bb047a719299e2518f755d13bb",
+  "reading": {
+    "en": {
+      "contribution": "The target states a necessary and sufficient condition using the full right neighborhood of two disjoint left sets and matchings onto that same neighborhood for every pair in the four-element set.",
+      "credit": "Hin Lon Lao posed Question 7.0.2 in Dynamics of Transversal Matroids. TrureTuring contributors supplied the concrete criterion and proved the fixed-ground equivalence. Lao’s Theorem 4.1.8 and Welsh’s criterion in Theorem 4.1.13 provide related context.",
+      "motivation": "Lao asks for a criterion on a given pointed bipartite presentation that detects a U₂,₄ minor of its transversal matroid. Chapter 4 illustrates limitations of ordinary subgraph containment.",
+      "statement": "Let \\(G\\) be a finite bipartite graph with a designated ground side \\(L\\) and presentation side \\(R\\). Write \\(T(G)\\) for the transversal matroid presented by \\(G\\) on \\(L\\). For \\(S\\subseteq L\\), let \\(N_G(S)\\) be the set of all vertices in \\(R\\) adjacent to at least one vertex of \\(S\\).\n\nProve that \\(T(G)\\) has a minor isomorphic to the rank-two uniform matroid \\(U_{2,4}\\) on four elements if and only if there are disjoint sets \\(X,C\\subseteq L\\), with \\(|X|=4\\), satisfying the following conditions.\n\n- For \\(B=N_G(C\\cup X)\\), one has \\(|B|=|C|+2\\).\n- For every two-element subset \\(P\\subseteq X\\), there is a bijection \\(f_P:C\\cup P\\to B\\) such that each \\(x\\in C\\cup P\\) is adjacent to \\(f_P(x)\\) in \\(G\\).",
+      "title": "A graph criterion for a U₂,₄ minor of a transversal matroid (Lao, Question 7.0.2)"
+    },
+    "zh": {
+      "contribution": "冻结命题以同一个完整右邻域表述图判据，要求四元素左侧集合的每个二元子集都能与一个公共的左侧集合一起匹配到整个邻域。",
+      "credit": "Hin Lon Lao 在《Dynamics of Transversal Matroids》的问题 7.0.2 中提出原问。TrureTuring 贡献者给出具体判据并证明固定底集的等价式。Lao 的定理 4.1.8 和所引 Welsh 判据提供相关背景。",
+      "motivation": "Lao 询问怎样直接从给定的二分图表示判定其横截拟阵含有 U₂,₄ 子式。第 4 章说明了普通子图包含关系的局限。",
+      "statement": "设 \\(G\\) 是有限二分图，指定 \\(L\\) 为底集侧，\\(R\\) 为表示侧。记 \\(T(G)\\) 为 \\(G\\) 在 \\(L\\) 上表示的横截拟阵。对 \\(S\\subseteq L\\)，记 \\(N_G(S)\\) 为 \\(R\\) 中与 \\(S\\) 的至少一个顶点相邻的所有顶点构成的集合。\n\n证明 \\(T(G)\\) 有一个同构于四元素秩二均匀拟阵 \\(U_{2,4}\\) 的子式，当且仅当存在互不相交的 \\(X,C\\subseteq L\\)，满足 \\(|X|=4\\) 及以下条件。\n\n- 令 \\(B=N_G(C\\cup X)\\)，则 \\(|B|=|C|+2\\)。\n- 对 \\(X\\) 的每个二元素子集 \\(P\\)，都存在双射 \\(f_P:C\\cup P\\to B\\)，使 \\(C\\cup P\\) 中每个 \\(x\\) 在 \\(G\\) 中都与 \\(f_P(x)\\) 相邻。",
+      "title": "横截拟阵含 U₂,₄ 子式的图判据（Lao，问题 7.0.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-145525-3376-LaoTransversalUniformMinor",
+  "review_scope": {
+    "boundary_cases": "允许空侧、孤立顶点及空的 C。左侧少于四个元素或右侧少于两个元素时，子式与证书均不存在。",
+    "correspondence": {
+      "conclusion": "存在底集为四元素集且重标号后独立集恰为至多二元子集的原生子式，当且仅当输入图有完整邻域及逐对匹配证书。",
+      "correspondence": "固定目标以原生子式及底集双射刻画论文的子式同构条件，以完整邻域大小和依赖于 P 的沿边双射给出具体图判据。",
+      "definitions": "论文第 2.2.1 节规定指定的底集侧和表示侧及匹配独立性。第 2.1 节定义均匀拟阵、底集同构以及删除和收缩所得子式。",
+      "hypotheses": "任取有限的指定两侧和输入边关系 A。M 的底集是整条左侧，且每个左侧子集独立当且仅当能沿输入边匹配。",
+      "reviewer": "site-review-DubvKIPMxj2kkKXr7GEHm4UKqtNztbObtPu65Jl51Rw",
+      "scope": "冻结目标回答问题 7.0.2 的完整存在性问法。上游固定声明对每个四元素底集直接给出同一组条件的等价。",
+      "source_statement": "arXiv:2611.02586v1 印刷第 104 页的问题 7.0.2 及续段询问，在什么充要条件下给定二分图 G 的 T(G) 含 U₂,₄ 子式。"
+    },
+    "dependencies": "冻结 Target 使用 Mathlib 的 Matroid.Map 与 Matroid.Minor.Order。给定图的拟阵识别和固定底集的等价式由解答引用固定版本的 TrureTuring 声明。",
+    "domains": "L 与 R 是独立的有限类型，边由关系 A 指定。各子集和函数的定义域分别属于相应侧，M 与其子式使用左侧类型。",
+    "nonvacuity": "K₄,₂ 给出正实例，取全左侧为 X 并取 C 为空。K₄,₄ 表示自由拟阵，四元素候选 X 只能是整个左侧，C 因而为空，但完整右邻域有四个元素。",
+    "preparer": "site-publication-008fc2c65904d2bb047a719299e2518f755d13bb",
+    "reviewer": "site-review-DubvKIPMxj2kkKXr7GEHm4UKqtNztbObtPu65Jl51Rw",
+    "source_sha256": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e",
+    "target_digest": "32327a6eff0377db84f3f372c768dd1c542e7fa5eaa556c949fc6a838693991c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hin Lon Lao"
+    ],
+    "locator": "arXiv:2611.02586v1, Chapter 7, Question 7.0.2 and its following paragraph, printed p. 104 (PDF p. 112).",
+    "path": "README.md",
+    "prior_credit": "Lao gives sufficient conditions for minor containment in Theorem 4.1.8 and quotes Welsh’s criterion in terms of the lattice of flats in Theorem 4.1.13. TrureTuring contributors prove the full-neighborhood and pair-matching criterion for each specified four-element minor ground. Existential quantification over that ground gives the graph criterion for Question 7.0.2.",
+    "revision": "008fc2c65904d2bb047a719299e2518f755d13bb",
+    "sha256": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e"
+  },
+  "source_digest": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e",
+  "sources": {
+    "README.md": {
+      "sha256": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Matroid.Map\nimport Mathlib.Combinatorics.Matroid.Minor.Order\n\nopen Set Matroid\n\nuniverse u v\n\n/-- A native minor on X whose relabeling to Fin 4 has exactly the independent sets of U₂,₄. -/\ndef LaoTransversalUniformMinor.HasUniform24MinorOn {L : Type u}\n    (M : Matroid L) (X : Set L) : Prop :=\n  ∃ N : Matroid L, N ≤m M ∧ N.E = X ∧\n    ∃ e : N.E ≃ (univ : Set (Fin 4)),\n      ∀ I : Set (Fin 4), (N.mapSetEquiv e).Indep I ↔ I.ncard ≤ 2\n\n/-- One full right neighborhood supports a matching onto it for every pair in X. -/\ndef LaoTransversalUniformMinor.NeighborhoodCertificate {L : Type u} {R : Type v}\n    (A : L → R → Prop) (X : Set L) : Prop :=\n  ∃ C : Set L, Disjoint C X ∧\n    let B : Set R := {r | ∃ x ∈ C ∪ X, A x r}\n    B.ncard = C.ncard + 2 ∧\n      ∀ P : Set L, P ⊆ X → P.ncard = 2 →\n        ∃ f : (C ∪ P : Set L) → B, Function.Bijective f ∧\n          ∀ x : (C ∪ P : Set L), A x (f x)\n\n/-- Lao, Question 7.0.2, with the graph criterion given by full neighborhoods and pair matchings. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) (R : Type v) [Finite L] [Finite R]\n      (A : L → R → Prop) (M : Matroid L),\n    M.E = univ →\n    (∀ I : Set L, M.Indep I ↔\n      ∃ f : I → R, Function.Injective f ∧ ∀ x : I, A x (f x)) →\n    ((∃ X : Set L, X.ncard = 4 ∧ LaoTransversalUniformMinor.HasUniform24MinorOn M X) ↔\n      ∃ X : Set L, X.ncard = 4 ∧ LaoTransversalUniformMinor.NeighborhoodCertificate A X)\n",
+    "state": "preparing",
+    "target_digest": "32327a6eff0377db84f3f372c768dd1c542e7fa5eaa556c949fc6a838693991c"
+  },
+  "target_id": "proposition"
+}
