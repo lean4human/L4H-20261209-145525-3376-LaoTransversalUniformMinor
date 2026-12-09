@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许两侧大小不同，也允许任一侧为空。两种类型可以独立选择并在图中视作指定的两侧。",
+      "clause": "finite-pointed-graph",
+      "conclusion": "充要条件适用于任意给定的有限二分图表示，并由接下来的两个前提将拟阵确定为 T(G)。",
+      "definitions": "论文第 2.2.1 节的 G_N 和 G_M 分别对应 L 和 R，A x r 表示指定两侧之间的一条边。",
+      "dependencies": "两个有限类型与边关系已足够指定图的全部边，目标使用 Mathlib 的 Set 和 Matroid 类型表达后续义务。",
+      "hypotheses": "两侧各自只要求有限，所给关系 A 可以描述任意有限的有指定两侧的二分图。",
+      "nonvacuity": "四个左顶点与两个右顶点构成的完全二分图属于这个定义域，并给出含所求子式的实例。",
+      "quantifiers": "目标任取两个有限类型以及从左侧到右侧的边关系，也对左侧类型上的拟阵作全称量化。",
+      "scope_and_credit": "Lao 在第 2.2.1 节定义有指定两侧的二分图及 T(G)，问题 7.0.2 沿用这一约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "孤立顶点的单点集没有沿边匹配，所以该顶点是环。左侧为空时整个底集也为空。",
+      "clause": "whole-left-ground",
+      "conclusion": "目标在整个左侧上的拟阵中寻找原生子式，因此孤立左顶点仍属于原拟阵底集。",
+      "definitions": "Mathlib 的 M.E 是拟阵底集，类型 L 上的 univ 正对应论文指定的整侧 G_N。",
+      "dependencies": "底集等式使用 Mathlib 的 Matroid.E 和 Set.univ，上游 transversal_ground 给出构造对应。",
+      "hypotheses": "全底集等式与下一个匹配独立性假设共同描述 T(G)，包括没有邻点的左侧顶点。",
+      "nonvacuity": "固定上游构造 transversal A 对每个 A 给出底集为 univ 的拟阵，故这一前提可以满足。",
+      "quantifiers": "对每个符合图表示前提的 M，M.E 都必须包含左侧类型 L 的每一个顶点。",
+      "scope_and_credit": "全左侧底集来自论文第 2.2.1 节的 T(G) 定义，冻结目标用原生拟阵底集等式保存该约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集可用空函数匹配。右侧为空时，任何非空左侧子集都无法沿边匹配。",
+      "clause": "matching-independence",
+      "conclusion": "给定 M 的全部独立集由输入图的匹配决定，证明稿据此和底集等式识别上游 transversal A。",
+      "definitions": "从 I 到 R 的单射为 I 的每个顶点选取互异的右邻点，给出覆盖 I 的部分横截匹配。",
+      "dependencies": "目标使用 Mathlib 的 Matroid.Indep 与 Function.Injective，证明稿调用固定上游的 transversal_indep_iff。",
+      "hypotheses": "M 必须对每个 I 满足独立当且仅当能沿 A 匹配的双向条件，并同时具有整侧底集。",
+      "nonvacuity": "固定构造满足匹配独立性的充要条件，有限左侧使上游引理适用于所有 I。",
+      "quantifiers": "对左侧的每个子集 I 检查独立性，匹配函数可随 I 变化，沿边条件对 I 的每个元素成立。",
+      "scope_and_credit": "论文第 2.2.1 节以匹配解释部分横截集。TrureTuring 的 transversal_indep_iff 是对这一关系的形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当原图恰有四个左顶点且已经表示 U₂,₄ 时，可取原拟阵自身为子式并取 X 为全底集。",
+      "clause": "native-minor",
+      "conclusion": "子式见证经由拟阵删除与收缩从 M 获得，其底集是 X，再由下一条条件刻画同构类型。",
+      "definitions": "N ≤m M 使用 Mathlib 的拟阵子式关系，N.E = X 指定子式底集为所选左侧子集。",
+      "dependencies": "子式关系由 Mathlib.Combinatorics.Matroid.Minor.Order 提供，固定上游定理沿用同一原生关系。",
+      "hypotheses": "M 已由原图的整侧底集和匹配独立性确定，外层同时要求子式候选底集 X 恰有四个元素。",
+      "nonvacuity": "完全二分图 K₅,₃ 表示 U₃,₅，收缩任一元素给出其余四点上的 U₂,₄ 子式。",
+      "quantifiers": "左边存在一个四元素底集 X，并在该 X 上存在一个同一左侧类型中的原生拟阵子式 N。",
+      "scope_and_credit": "这一子式定义对应论文第 2.1 节印刷第 12 页的删除与收缩，题问所指的是 T(G) 的子式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集、单点集和二元子集独立，三元子集及全体四个标签都不独立。",
+      "clause": "uniform-relabeling",
+      "conclusion": "要求真正的底集等价及全部独立集的对应，因而等价于 N 与四元素秩二均匀拟阵同构。",
+      "definitions": "重标号后的拟阵以 Fin 4 为全底集，独立集恰为元素数至多二的子集，刻画 U₂,₄。",
+      "dependencies": "Mathlib 的 mapSetEquiv 实现重标号，证明稿用 Matroid.ext_indep 将独立性刻画转为上游 uniform24 的等式。",
+      "hypotheses": "这里的 N 已是 M 的原生子式，且 N.E 等于前面选定的四元素集合 X。",
+      "nonvacuity": "任何具有四元素底集且独立性仅由大小至多二决定的拟阵都能选择这样的重标号。",
+      "quantifiers": "存在一个从 N 的底集到四个标准标签的双射，并对标签集合的每个子集 I 检查独立性。",
+      "scope_and_credit": "论文第 2.1 节印刷第 9 页定义均匀拟阵及保持独立性的底集同构，Fin 4 是形式化所选的固定标签。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若左侧不足四个元素，两个存在命题同为假。右侧不足两个元素时，子式和证书亦都无法成立。",
+      "clause": "necessary-and-sufficient",
+      "conclusion": "外层双向等价要求从存在子式得到图证书，也要求从存在图证书得到子式，覆盖原问的充要两个方向。",
+      "definitions": "左边表示存在 U₂,₄ 原生子式，右边表示给定图具备同一完整邻域与逐对匹配证书。",
+      "dependencies": "证明稿引用固定上游定理处理每个四元素 X，再在两个方向分别传递该 X 的存在见证。",
+      "hypotheses": "两侧沿用同一个有限图的边关系与由其表示的 M，对图的每个合法表示独立适用。",
+      "nonvacuity": "完全二分图 K₄,₂ 的四个左顶点给出目标子式和取 C 为空的证书。K₄,₄ 表示自由拟阵。",
+      "quantifiers": "对任意给定的图，等价式的两个命题各自对左侧的四元素集 X 作存在量化。证书还须选取与该 X 不交的左侧集合 C。",
+      "scope_and_credit": "Lao 在问题 7.0.2 提出原图的充要条件问题。冻结稿采用 TrureTuring 给出的具体图判据来回答。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 C 为空，此时 B 恰是 X 的完整邻域并且必须有两个顶点。孤立右顶点不属于 B。",
+      "clause": "full-neighborhood",
+      "conclusion": "所有二元子集的匹配共享同一个右侧目标集合 B，其准确大小是证书的一部分。",
+      "definitions": "B 由所有与 C ∪ X 中任一左顶点相邻的右顶点组成，使用输入关系 A 的全部相关边。",
+      "dependencies": "有限两侧保证 Set.ncard 度量实际大小。集合构造式逐字对应上游 neighborhood A (C ∪ X) 的展开。",
+      "hypotheses": "C 是左侧子集并与 X 不交，且完整邻域 B 的基数必须恰为 C 的基数加二。",
+      "nonvacuity": "在 K₄,₂ 中取 X 为左侧、C 为空，完整邻域恰有两个元素，可以同时满足后续逐对条件。",
+      "quantifiers": "先对四元素集 X 选择一个公共的 C，再由原图和 C ∪ X 唯一确定 B，量词次序在所有 P 之前。",
+      "scope_and_credit": "全邻域等式是 TrureTuring 判据的一部分，直接回应问题 7.0.2 续段对给定图的要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "X 恰有四个元素，所以总有二元子集需要检查。C 为空时，每个匹配仍须覆盖 P 的两个顶点和全部 B。",
+      "clause": "pair-matchings",
+      "conclusion": "每个合格 P 都有一个从 C ∪ P 沿原图边到 B 的完美匹配，逐个检查覆盖 X 的六个无序二元子集。",
+      "definitions": "f 的定义域是左侧子集 C ∪ P，值域是同一个右邻域 B，双射性使每个 B 中的顶点恰好使用一次。",
+      "dependencies": "Lean 使用集合子类型与 Function.Bijective 来表达真正的满射与单射，上游声明同样逐对量化。",
+      "hypotheses": "P 必须包含于 X 且基数恰为二。此前已经固定与 X 不交的 C 和完整邻域 B。",
+      "nonvacuity": "K₄,₂ 的任意左侧二元子集均可沿完整的边关系双射到两个右顶点，展示共同值域可实现。",
+      "quantifiers": "对 X 的每个二元素子集 P，随后存在一个可随 P 改变的双射 f，沿边要求覆盖 C ∪ P 的全体。",
+      "scope_and_credit": "逐对匹配的具体形式来自固定 TrureTuring 声明，Lao 原问要求的是等价的图论判定条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "531fcf370b521d184bb02ac28291cbfddc4e76ebc92dfa817a9e7b556bf047e5",
+  "repository": "lean4human/L4H-20261209-145525-3376-LaoTransversalUniformMinor",
+  "reviewer_operation": "site-review-DubvKIPMxj2kkKXr7GEHm4UKqtNztbObtPu65Jl51Rw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文的问题 7.0.2 和紧随其后的段落两次询问同一给定二分图的充要条件。按第 2.2.1 节指定两侧，以整左侧为底集及匹配独立性识别 T(G)。按第 2.1 节以原生子式和四元素底集重标号编码 U₂,₄ 子式。冻结稿采用 TrureTuring 的判据，要求存在同一个不交的 C 和完整右邻域，且 X 的每个二元子集都能与 C 一起匹配到这个邻域。外层等价保留子式存在的必要性与充分性，覆盖问题 7.0.2 的原文范围。",
+  "source_digest": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e",
+  "target_id": "proposition"
+}
