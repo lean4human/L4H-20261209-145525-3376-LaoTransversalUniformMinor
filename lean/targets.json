@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-145525-3376-LaoTransversalUniformMinor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be a finite bipartite graph with a designated ground side \\(L\\) and presentation side \\(R\\). Write \\(T(G)\\) for the transversal matroid presented by \\(G\\) on \\(L\\). For \\(S\\subseteq L\\), let \\(N_G(S)\\) be the set of all vertices in \\(R\\) adjacent to at least one vertex of \\(S\\).\n\nProve that \\(T(G)\\) has a minor isomorphic to the rank-two uniform matroid \\(U_{2,4}\\) on four elements if and only if there are disjoint sets \\(X,C\\subseteq L\\), with \\(|X|=4\\), satisfying the following conditions.\n\n- For \\(B=N_G(C\\cup X)\\), one has \\(|B|=|C|+2\\).\n- For every two-element subset \\(P\\subseteq X\\), there is a bijection \\(f_P:C\\cup P\\to B\\) such that each \\(x\\in C\\cup P\\) is adjacent to \\(f_P(x)\\) in \\(G\\).",
+          "title": "A graph criterion for a U₂,₄ minor of a transversal matroid (Lao, Question 7.0.2)",
+          "value": "The criterion detects a \\(U_{2,4}\\) minor directly from the supplied graph presentation. The excluded-minor characterization of binary matroids then identifies binarity with the absence of this graph certificate."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 是有限二分图，指定 \\(L\\) 为底集侧，\\(R\\) 为表示侧。记 \\(T(G)\\) 为 \\(G\\) 在 \\(L\\) 上表示的横截拟阵。对 \\(S\\subseteq L\\)，记 \\(N_G(S)\\) 为 \\(R\\) 中与 \\(S\\) 的至少一个顶点相邻的所有顶点构成的集合。\n\n证明 \\(T(G)\\) 有一个同构于四元素秩二均匀拟阵 \\(U_{2,4}\\) 的子式，当且仅当存在互不相交的 \\(X,C\\subseteq L\\)，满足 \\(|X|=4\\) 及以下条件。\n\n- 令 \\(B=N_G(C\\cup X)\\)，则 \\(|B|=|C|+2\\)。\n- 对 \\(X\\) 的每个二元素子集 \\(P\\)，都存在双射 \\(f_P:C\\cup P\\to B\\)，使 \\(C\\cup P\\) 中每个 \\(x\\) 在 \\(G\\) 中都与 \\(f_P(x)\\) 相邻。",
+          "title": "横截拟阵含 U₂,₄ 子式的图判据（Lao，问题 7.0.2）",
+          "value": "该判据可直接从给定的二分图表示识别 \\(U_{2,4}\\) 子式。由二元拟阵的禁子式刻画，给定图表示不存在这种证书等价于它表示的拟阵是二元的。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hin Lon Lao"
+        ],
+        "locator": "arXiv:2611.02586v1, Chapter 7, Question 7.0.2 and its following paragraph, printed p. 104 (PDF p. 112).",
+        "path": "README.md",
+        "prior_credit": "Lao gives sufficient conditions for minor containment in Theorem 4.1.8 and quotes Welsh’s criterion in terms of the lattice of flats in Theorem 4.1.13. TrureTuring contributors prove the full-neighborhood and pair-matching criterion for each specified four-element minor ground. Existential quantification over that ground gives the graph criterion for Question 7.0.2.",
+        "revision": "008fc2c65904d2bb047a719299e2518f755d13bb",
+        "sha256": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e"
+      },
+      "state": "preparing",
+      "target_digest": "32327a6eff0377db84f3f372c768dd1c542e7fa5eaa556c949fc6a838693991c"
+    }
+  }
 }
