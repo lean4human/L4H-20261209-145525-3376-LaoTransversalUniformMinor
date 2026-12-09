@@ -24,6 +24,30 @@
           "value": "该判据可直接从给定的二分图表示识别 \\(U_{2,4}\\) 子式。由二元拟阵的禁子式刻画，给定图表示不存在这种证书等价于它表示的拟阵是二元的。"
         }
       },
+      "review": {
+        "boundary_cases": "允许空侧、孤立顶点及空的 C。左侧少于四个元素或右侧少于两个元素时，子式与证书均不存在。",
+        "correspondence": {
+          "conclusion": "存在底集为四元素集且重标号后独立集恰为至多二元子集的原生子式，当且仅当输入图有完整邻域及逐对匹配证书。",
+          "correspondence": "固定目标以原生子式及底集双射刻画论文的子式同构条件，以完整邻域大小和依赖于 P 的沿边双射给出具体图判据。",
+          "definitions": "论文第 2.2.1 节规定指定的底集侧和表示侧及匹配独立性。第 2.1 节定义均匀拟阵、底集同构以及删除和收缩所得子式。",
+          "hypotheses": "任取有限的指定两侧和输入边关系 A。M 的底集是整条左侧，且每个左侧子集独立当且仅当能沿输入边匹配。",
+          "reviewer": "site-review-DubvKIPMxj2kkKXr7GEHm4UKqtNztbObtPu65Jl51Rw",
+          "scope": "冻结目标回答问题 7.0.2 的完整存在性问法。上游固定声明对每个四元素底集直接给出同一组条件的等价。",
+          "source_statement": "arXiv:2611.02586v1 印刷第 104 页的问题 7.0.2 及续段询问，在什么充要条件下给定二分图 G 的 T(G) 含 U₂,₄ 子式。"
+        },
+        "dependencies": "冻结 Target 使用 Mathlib 的 Matroid.Map 与 Matroid.Minor.Order。给定图的拟阵识别和固定底集的等价式由解答引用固定版本的 TrureTuring 声明。",
+        "domains": "L 与 R 是独立的有限类型，边由关系 A 指定。各子集和函数的定义域分别属于相应侧，M 与其子式使用左侧类型。",
+        "evidence": {
+          "audit_sha256": "22d1f29d20bdeab3fecacdfe7b5218ae20c1521cd0c41230594909652f20ddea",
+          "owner_pull_request": 1,
+          "proposal_sha256": "531fcf370b521d184bb02ac28291cbfddc4e76ebc92dfa817a9e7b556bf047e5"
+        },
+        "nonvacuity": "K₄,₂ 给出正实例，取全左侧为 X 并取 C 为空。K₄,₄ 表示自由拟阵，四元素候选 X 只能是整个左侧，C 因而为空，但完整右邻域有四个元素。",
+        "preparer": "site-publication-008fc2c65904d2bb047a719299e2518f755d13bb",
+        "reviewer": "site-review-DubvKIPMxj2kkKXr7GEHm4UKqtNztbObtPu65Jl51Rw",
+        "source_sha256": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e",
+        "target_digest": "32327a6eff0377db84f3f372c768dd1c542e7fa5eaa556c949fc6a838693991c"
+      },
       "source": {
         "authors": [
           "Hin Lon Lao"
@@ -34,7 +58,7 @@
         "revision": "008fc2c65904d2bb047a719299e2518f755d13bb",
         "sha256": "7c67f827ca31e58de943acc2c44a494ae208b218f8e2ca662f9995ec2e79894e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32327a6eff0377db84f3f372c768dd1c542e7fa5eaa556c949fc6a838693991c"
     }
   }
