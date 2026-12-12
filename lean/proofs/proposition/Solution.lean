@@ -13,8 +13,8 @@ private theorem lao_uniform24_relabel_iff {L : Type*} (N : Matroid L) :
     exact ⟨e, Matroid.ext_indep rfl (fun {I} _ ↦ hIndep I)⟩
   · rintro ⟨e, he⟩
     refine ⟨e, fun I ↦ ?_⟩
-    simpa only [he] using
-      (Iff.rfl : D5.S3.Combinatorics.Matroids.LaoTransversalUniformMinor.uniform24.Indep I ↔ I.ncard ≤ 2)
+    rewrite [he]
+    exact Iff.rfl
 
 theorem wishpool_solution : wishpool_target_prop := by
   intro L R leftFinite rightFinite A M hGround hIndep
